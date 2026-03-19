@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Formation Développement Web & Mobile</title>
+
+<style>
+
+/* BASE */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(120deg, #007bff, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 45px;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* IMAGE ARRIERE PLAN ANIMEE */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: url("image/bat2.jpeg") center/cover no-repeat;
+    animation: zoomMove 12s infinite alternate ease-in-out;
+}
+
+/* COUCHE SOMBRE */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* CONTENU TEXTE */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    top: 25%;
+}
+
+.hero-content h2 {
+    font-size: 50px;
+}
+
+.hero-content p {
+    font-size: 22px;
+}
+
+/* IMAGE FLOTTANTE */
+.floating-img {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ANIMATION FLOTTEMENT */
+@keyframes float {
+    0% { transform: translate(-50%, 0px); }
+    50% { transform: translate(-50%, -20px); }
+    100% { transform: translate(-50%, 0px); }
+}
+
+/* ANIMATION ARRIERE PLAN */
+@keyframes zoomMove {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.1) translateX(-30px); }
+}
+
+/* SECTION */
+section {
+    padding: 60px 20px;
+    background: #f4f6f9;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* TITRES */
+h2 {
+    font-size: 32px;
+    color: #007bff;
+    text-align: center;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    font-size: 18px;
+}
+
+/* FORM */
+form {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+}
+
+form input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+form button {
+    width: 100%;
+    padding: 15px;
+    background: #28a745;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ARRIERE PLAN ANIME */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: url("image/bat2.jpeg") center/cover no-repeat;
+    animation: zoomMove 12s infinite alternate ease-in-out;
+    z-index: 1;
+}
+
+/* COUCHE SOMBRE */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+/* TEXTE EN ARRIERE PLAN (BLEU) */
+.bg-text {
+    position: absolute;
+    font-size: 120px;
+    color: rgba(0, 123, 255, 0.2);
+    z-index: 2;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* CONTENU */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 20px;
+}
+
+/* EMAIL */
+.hero-email {
+    margin-top: 20px;
+    font-size: 18px;
+    background: rgba(0,123,255,0.8);
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* IMAGE FLOTTANTE */
+.floating-img {
+    position: absolute;
+    bottom: 40px;
+    width: 300px;
+    border-radius: 20px;
+    z-index: 4;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes zoomMove {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1) translateX(-20px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Formation Développement Web & Mobile</h1>
+    <p>Apprenez à créer des sites et applications modernes avec<h2>Dev_Vang's.Jeremie_Sanguina</h2> </p>
+
+
+</header>
+
+<!-- HERO ANIME -->
+
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h2>Devenez développeur professionnel</h2>
+        <p>HTML • CSS • Python • Django</p>
+    </div>
+
+    <!-- IMAGE FLOTTANTE -->
+    <img src="image/fils.jpg" class="floating-img">
+    <img src="image/ab.jpg" class="floating-img">
+
+</section>
+
+<!-- CONTENU -->
+<section>
+<div class="container">
+
+<h2><img src="image/conception.png" width="60px" >À propos</h2>
+<div class="card">
+Formation complète pour débutants et avancés. Apprenez à créer des sites web modernes et professionnels.
+</div>
+
+<h2>🚀 Compétences</h2>
+<div class="card"> <h3><img src="image/html.png" width="60px" > HTML & <center><h3><img src="image/css-3.png" width="60px" >CSS</center> </div>
+<div class="card"> <h3><img src="image/python (2).png" width="60px" > Python & Django</div>
+<div class="card"> <h3><img src="image/support-informatique.png" width="60px" > Sites dynamiques(php, database sql)</div>
+<div class="card">🛠️ Maintenance: 
+    instalations du syteme d'exploitations: <h3><img src="image/les-fenetres.png" width="60px" ><h3>Windows</h3> <br/>
+     <h3><img src="image/linux.png" width="60px" ><h3>Linux</h3>
+</div>
+
+<h2>📩 Contact</h2>
+
+
+<div class="card">
+<form action="https://formsubmit.co/jeremiesanguina897@gmail.com" method="POST">
+
+<input type="text" name="nom" placeholder="Nom" required>
+<input type="text" name="prenom" placeholder="Prénom" required>
+<input type="text" name="telephone" placeholder="Téléphone" required>
+
+<input type="hidden" name="_captcha" value="false">
+
+<button type="submit">Envoyer</button>
+
+</form>
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Formation Web & Mobile
+</footer>
+
+</body>
+</html>
