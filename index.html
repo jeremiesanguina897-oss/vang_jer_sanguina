@@ -1,320 +1,224 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Formation Développement Web & Mobile</title>
+    <meta charset="UTF-8">
+    <!-- INDISPENSABLE POUR LE TELEPHONE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Développement Web & Mobile</title>
 
-<style>
+    <style>
+        /* BASE */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+        }
 
-/* BASE */
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Arial;
-}
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #007bff, #00c6ff);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
 
-/* HEADER */
-header {
-    background: linear-gradient(120deg, #007bff, #00c6ff);
-    color: white;
-    text-align: center;
-    padding: 60px 20px;
-}
+        header h1 { font-size: 32px; margin-bottom: 10px; }
+        header .sub-title { font-size: 18px; opacity: 0.9; }
+        header .brand { font-weight: bold; color: #fff; display: block; font-size: 22px; margin-top: 10px; }
 
-header h1 {
-    font-size: 45px;
-}
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 60vh; /* Réduit pour mieux voir le contenu sur mobile */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-/* HERO */
-.hero {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-}
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            background: url("image/bat2.jpeg") center/cover no-repeat;
+            animation: zoomMove 12s infinite alternate ease-in-out;
+            z-index: 1;
+        }
 
-/* IMAGE ARRIERE PLAN ANIMEE */
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 110%;
-    height: 110%;
-    background: url("image/bat2.jpeg") center/cover no-repeat;
-    animation: zoomMove 12s infinite alternate ease-in-out;
-}
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2;
+        }
 
-/* COUCHE SOMBRE */
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.6);
-}
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
 
-/* CONTENU TEXTE */
-.hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: white;
-    top: 25%;
-}
+        .hero-content h2 { font-size: 35px; color: white; margin: 0; }
+        .hero-content p { font-size: 18px; margin-top: 10px; }
 
-.hero-content h2 {
-    font-size: 50px;
-}
+        /* IMAGES FLOTTANTES (Optimisées mobile) */
+        .floating-img {
+            position: absolute;
+            bottom: 20px;
+            width: 150px;
+            border-radius: 15px;
+            z-index: 4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+        .img-left { left: 10%; }
+        .img-right { right: 10%; }
 
-.hero-content p {
-    font-size: 22px;
-}
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
 
-/* IMAGE FLOTTANTE */
-.floating-img {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 320px;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-    z-index: 3;
-    animation: float 4s ease-in-out infinite;
-}
+        @keyframes zoomMove {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
 
-/* ANIMATION FLOTTEMENT */
-@keyframes float {
-    0% { transform: translate(-50%, 0px); }
-    50% { transform: translate(-50%, -20px); }
-    100% { transform: translate(-50%, 0px); }
-}
+        /* CONTENU */
+        section { padding: 40px 15px; background: #f4f6f9; }
+        .container { max-width: 800px; margin: auto; }
+        
+        h2 { font-size: 28px; color: #007bff; text-align: center; margin-bottom: 30px; }
 
-/* ANIMATION ARRIERE PLAN */
-@keyframes zoomMove {
-    0% { transform: scale(1) translateX(0); }
-    100% { transform: scale(1.1) translateX(-30px); }
-}
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .card img { width: 50px; height: auto; }
+        .card-content { flex: 1; }
 
-/* SECTION */
-section {
-    padding: 60px 20px;
-    background: #f4f6f9;
-}
+        /* FORMULAIRE */
+        .contact-form {
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,123,255,0.3);
+        }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
+        form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+        }
 
-/* TITRES */
-h2 {
-    font-size: 32px;
-    color: #007bff;
-    text-align: center;
-}
+        form button {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        form button:hover { background: #218838; }
 
-/* CARD */
-.card {
-    background: white;
-    padding: 25px;
-    margin: 20px 0;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    font-size: 18px;
-}
+        footer { background: #222; color: white; text-align: center; padding: 20px; font-size: 14px; }
 
-/* FORM */
-form {
-    background: linear-gradient(135deg, #007bff, #00c6ff);
-    padding: 30px;
-    border-radius: 15px;
-    color: white;
-}
-
-form input {
-    width: 100%;
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border: none;
-}
-
-form button {
-    width: 100%;
-    padding: 15px;
-    background: #28a745;
-    border: none;
-    color: white;
-    font-size: 18px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* FOOTER */
-footer {
-    background: #222;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-
-/* HERO */
-.hero {
-    position: relative;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* ARRIERE PLAN ANIME */
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 110%;
-    height: 110%;
-    background: url("image/bat2.jpeg") center/cover no-repeat;
-    animation: zoomMove 12s infinite alternate ease-in-out;
-    z-index: 1;
-}
-
-/* COUCHE SOMBRE */
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.6);
-    z-index: 2;
-}
-
-/* TEXTE EN ARRIERE PLAN (BLEU) */
-.bg-text {
-    position: absolute;
-    font-size: 120px;
-    color: rgba(0, 123, 255, 0.2);
-    z-index: 2;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* CONTENU */
-.hero-content {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: white;
-}
-
-.hero-content h2 {
-    font-size: 45px;
-    margin-bottom: 10px;
-}
-
-.hero-content p {
-    font-size: 20px;
-}
-
-/* EMAIL */
-.hero-email {
-    margin-top: 20px;
-    font-size: 18px;
-    background: rgba(0,123,255,0.8);
-    padding: 10px 20px;
-    border-radius: 8px;
-    display: inline-block;
-}
-
-/* IMAGE FLOTTANTE */
-.floating-img {
-    position: absolute;
-    bottom: 40px;
-    width: 300px;
-    border-radius: 20px;
-    z-index: 4;
-    animation: float 4s ease-in-out infinite;
-}
-
-/* ANIMATIONS */
-@keyframes float {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-    100% { transform: translateY(0); }
-}
-
-@keyframes zoomMove {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1) translateX(-20px); }
-}
-
-</style>
+        /* MOBILE ADJUSTMENTS */
+        @media (max-width: 600px) {
+            .hero-content h2 { font-size: 28px; }
+            .floating-img { width: 100px; }
+            header h1 { font-size: 24px; }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h1>Formation Développement Web & Mobile</h1>
-    <p>Apprenez à créer des sites et applications modernes avec<h2>Dev_Vang's.Jeremie_Sanguina</h2> </p>
-
-
+    <div class="sub-title">Apprenez à créer des sites et applications modernes</div>
+    <span class="brand">Dev_Vang's Jeremie Sanguina</span>
 </header>
 
-<!-- HERO ANIME -->
-
-
 <section class="hero">
-
     <div class="hero-content">
         <h2>Devenez développeur professionnel</h2>
         <p>HTML • CSS • Python • Django</p>
     </div>
-
-    <!-- IMAGE FLOTTANTE -->
-    <img src="image/fils.jpg" class="floating-img">
-    <img src="image/ab.jpg" class="floating-img">
-
+    <!-- IMAGES FLOTTANTES -->
+    <img src="image/fils.jpg" class="floating-img img-left" alt="Aperçu 1">
+    <img src="image/ab.jpg" class="floating-img img-right" alt="Aperçu 2">
 </section>
 
-<!-- CONTENU -->
 <section>
-<div class="container">
+    <div class="container">
+        <h2><img src="image/conception.png" style="vertical-align: middle; width: 40px; margin-right: 10px;">À propos</h2>
+        <div class="card">
+            <div class="card-content">
+                Formation complète pour débutants et avancés. Apprenez à créer des sites web modernes et professionnels avec les dernières technologies.
+            </div>
+        </div>
 
-<h2><img src="image/conception.png" width="60px" >À propos</h2>
-<div class="card">
-Formation complète pour débutants et avancés. Apprenez à créer des sites web modernes et professionnels.
-</div>
+        <h2>🚀 Compétences</h2>
+        <div class="card">
+            <img src="image/html.png" alt="HTML">
+            <img src="image/css-3.png" alt="CSS">
+            <div class="card-content"><strong>HTML5 & CSS3</strong> : Structure et design moderne.</div>
+        </div>
+        <div class="card">
+            <img src="image/python (2).png" alt="Python">
+            <div class="card-content"><strong>Python & Django</strong> : Développement Backend puissant.</div>
+        </div>
+        <div class="card">
+            <img src="image/support-informatique.png" alt="PHP">
+            <div class="card-content"><strong>Sites dynamiques</strong> : PHP et bases de données SQL.</div>
+        </div>
+        <div class="card">
+            <img src="image/les-fenetres.png" alt="Windows">
+            <img src="image/linux.png" alt="Linux">
+            <div class="card-content"><strong>Maintenance & OS</strong> : Installation Windows et Linux.</div>
+        </div>
 
-<h2>🚀 Compétences</h2>
-<div class="card"> <h3><img src="image/html.png" width="60px" > HTML & <center><h3><img src="image/css-3.png" width="60px" >CSS</center> </div>
-<div class="card"> <h3><img src="image/python (2).png" width="60px" > Python & Django</div>
-<div class="card"> <h3><img src="image/support-informatique.png" width="60px" > Sites dynamiques(php, database sql)</div>
-<div class="card">🛠️ Maintenance: 
-    instalations du syteme d'exploitations: <h3><img src="image/les-fenetres.png" width="60px" ><h3>Windows</h3> <br/>
-     <h3><img src="image/linux.png" width="60px" ><h3>Linux</h3>
-</div>
-
-<h2>📩 Contact</h2>
-
-
-<div class="card">
-<form action="https://formsubmit.co/jeremiesanguina897@gmail.com" method="POST">
-
-<input type="text" name="nom" placeholder="Nom" required>
-<input type="text" name="prenom" placeholder="Prénom" required>
-<input type="text" name="telephone" placeholder="Téléphone" required>
-
-<input type="hidden" name="_captcha" value="false">
-
-<button type="submit">Envoyer</button>
-
-</form>
-</div>
-
-</div>
+        <h2>📩 Contactez-moi</h2>
+        <div class="contact-form">
+            <!-- FORMULAIRE CONFIGURÉ -->
+            <form action="https://formsubmit.co/jeremiesanguina897@gmail.com" method="POST">
+                <input type="text" name="name" placeholder="Votre Nom complet" required>
+                <input type="email" name="email" placeholder="Votre Email" required>
+                <input type="text" name="telephone" placeholder="Téléphone" required>
+                <textarea name="message" placeholder="Votre message" style="width:100%; border-radius:8px; padding:12px; border:none; margin:10px 0; min-height:100px;" required></textarea>
+                
+                <!-- Désactive le captcha pour plus de fluidité -->
+                <input type="hidden" name="_captcha" value="false">
+                <!-- Redirection après envoi (optionnel) -->
+                <input type="hidden" name="_next" value="https://jeremiesanguina897-oss.github.io">
+                
+                <button type="submit">Envoyer le message</button>
+            </form>
+        </div>
+    </div>
 </section>
 
 <footer>
-© 2026 Formation Web & Mobile
+    © 2026 Formation Web & Mobile - Jeremie Sanguina
 </footer>
 
 </body>
